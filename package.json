@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-unit-action-bribe-unit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The BribeUnit unit action, and the Unbribable unit trait: a unit whose type has it is never bribed, whatever a ruleset's criteria offer, and isBribable says so for those criteria to ask.",
   "main": "BribeUnit.js",
   "repository": "git@github.com:civ-clone/base-unit-action-bribe-unit.git",
