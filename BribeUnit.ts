@@ -6,10 +6,12 @@ import Action from '@civ-clone/core-unit/Action';
 import Tile from '@civ-clone/core-world/Tile';
 import Unit from '@civ-clone/core-unit/Unit';
 import UnitBribed from './Rules/UnitBribed';
+import { isBribable } from './Unbribable';
 
 /**
  * A Diplomat pays `cost()` for `target()` to desert to its civilization. Whether it can is up to the `UnitBribed`
- * rules. The Diplomat isn't used up, and keeps its moves.
+ * rules, but never for a target that is `Unbribable`, whatever criteria offered it: then nothing happens. The Diplomat
+ * isn't used up, and keeps its moves.
  */
 export class BribeUnit extends Action {
   private _cost: number;
@@ -54,6 +56,10 @@ export class BribeUnit extends Action {
   }
 
   perform(): void {
+    if (!isBribable(this._target)) {
+      return;
+    }
+
     this.ruleRegistry().process(UnitBribed, this.unit(), this._target, this);
   }
 }
