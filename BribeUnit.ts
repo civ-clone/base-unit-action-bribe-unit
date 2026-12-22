@@ -8,9 +8,10 @@ import Unit from '@civ-clone/core-unit/Unit';
 import UnitBribed from './Rules/UnitBribed';
 import { Unbribable, isBribable } from './Unbribable';
 
-// Given here too, so a package can find the trait through a module every release has, without importing one that
-//  older releases lack: `Unbribable` is in 0.1.1 and later.
-export { Unbribable };
+// Given here too, so a package can find them through a module every release has, without importing one that older
+//  releases lack: `Unbribable` and `isBribable` are in 0.1.1 and later. Read them from this module's namespace and treat
+//  an `undefined` one as every unit bribable.
+export { Unbribable, isBribable };
 
 /**
  * A Diplomat pays `cost()` for `target()` to desert to its civilization. Whether it can is up to the `UnitBribed`
