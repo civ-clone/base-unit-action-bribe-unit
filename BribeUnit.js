@@ -1,10 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BribeUnit = void 0;
+exports.BribeUnit = exports.Unbribable = void 0;
 const RuleRegistry_1 = require("@civ-clone/core-rule/RuleRegistry");
 const Action_1 = require("@civ-clone/core-unit/Action");
 const UnitBribed_1 = require("./Rules/UnitBribed");
 const Unbribable_1 = require("./Unbribable");
+Object.defineProperty(exports, "Unbribable", { enumerable: true, get: function () { return Unbribable_1.Unbribable; } });
 /**
  * A Diplomat pays `cost()` for `target()` to desert to its civilization. Whether it can is up to the `UnitBribed`
  * rules, but never for a target that is `Unbribable`, whatever criteria offered it: then nothing happens. The Diplomat

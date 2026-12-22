@@ -1,5 +1,5 @@
 import Unbribable, { isBribable } from '../Unbribable';
-import BribeUnit from '../BribeUnit';
+import BribeUnit, { Unbribable as Given } from '../BribeUnit';
 import Effect from '@civ-clone/core-rule/Effect';
 import RuleRegistry from '@civ-clone/core-rule/RuleRegistry';
 import Tile from '@civ-clone/core-world/Tile';
@@ -50,6 +50,10 @@ const unit = (Type: typeof Unit, ruleRegistry: RuleRegistry): Unit =>
   };
 
 describe('BribeUnit', (): void => {
+  it('should give `Unbribable` from the module `BribeUnit` is in', (): void => {
+    expect(Given).to.equal(Unbribable);
+  });
+
   it('should process the UnitBribed rules for a unit that can be bribed', (): void => {
     const { bribe, bribed, ruleRegistry } = setUp(),
       soldier = unit(Soldier, ruleRegistry);

@@ -2,6 +2,8 @@ import { RuleRegistry } from '@civ-clone/core-rule/RuleRegistry';
 import Action from '@civ-clone/core-unit/Action';
 import Tile from '@civ-clone/core-world/Tile';
 import Unit from '@civ-clone/core-unit/Unit';
+import { Unbribable } from './Unbribable';
+export { Unbribable };
 /**
  * A Diplomat pays `cost()` for `target()` to desert to its civilization. Whether it can is up to the `UnitBribed`
  * rules, but never for a target that is `Unbribable`, whatever criteria offered it: then nothing happens. The Diplomat

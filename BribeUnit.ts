@@ -6,7 +6,11 @@ import Action from '@civ-clone/core-unit/Action';
 import Tile from '@civ-clone/core-world/Tile';
 import Unit from '@civ-clone/core-unit/Unit';
 import UnitBribed from './Rules/UnitBribed';
-import { isBribable } from './Unbribable';
+import { Unbribable, isBribable } from './Unbribable';
+
+// Given here too, so a package can find the trait through a module every release has, without importing one that
+//  older releases lack: `Unbribable` is in 0.1.1 and later.
+export { Unbribable };
 
 /**
  * A Diplomat pays `cost()` for `target()` to desert to its civilization. Whether it can is up to the `UnitBribed`
